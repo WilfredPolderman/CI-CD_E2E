@@ -8,15 +8,18 @@ export class Quiz {
     public questions: Question[] = [];
     public quizDuration: number = 0;
     public players: Player[] = [];
-    private currentQuestionIndex: number;
-    private currentPlayerIndex: number;
+    private currentQuestionIndex: number = 1;
+    private currentPlayerIndex: number = 1;
     private gameMode: GameMode = GameMode.Single;
     private questionMode: QuestionMode = QuestionMode.Custom;
     private numberOfPlayers: number = 1;
     private totalAmountOfQuestionToBeAsked: number = 0;
     private amountOfQuestionsAlreadyAsked: number = 0;
 
-    public constructor(duration: number) { }
+    public constructor(duration: number, totalQuestions: number) { 
+        this.quizDuration = duration
+        this.totalAmountOfQuestionToBeAsked = totalQuestions
+    }
 
     public getGameMode() { }
 
@@ -34,9 +37,12 @@ export class Quiz {
         this.questionMode = mode
     }
 
-    private updateTotalAmountOfQuestionToBeAsked() { }
+    private updateTotalAmountOfQuestionToBeAsked() { 
+    }
 
-    public addQuestion(q: Question) { }
+    public addQuestion(q: Question) { 
+        this.questions.push(q)
+    }
 
     public addPlayer(name: string) { 
         this.players.push(new Player(name))

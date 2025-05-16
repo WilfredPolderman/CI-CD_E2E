@@ -1,7 +1,7 @@
 // language=HTML
 import { questionsPage, quiz } from "../globals.ts";
 import Player from "../models/Player.ts";
-import { disableEl, displayAlert, getElementWrapper } from "../utils";
+import { disableEl, displayAlert, enableEl, getElementWrapper, showEl } from "../utils";
 
 const html = `
     <div class="row">
@@ -95,5 +95,11 @@ export class PlayersPage {
         input.value = ""
 
         this.updatePlayerList()
+
+        if (quiz.players.length === quiz.getNumberOfPlayers()){
+            const goToQuestions = getElementWrapper<HTMLButtonElement>('#btn-go-to-questions')
+
+            enableEl(goToQuestions)
+        }
     }
 }

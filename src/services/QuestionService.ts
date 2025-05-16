@@ -1,6 +1,8 @@
 import Question from "../models/Question";
 import { IApiQuestion } from "../types/interfaces/IApiQuestion.ts";
 import { displayAlert } from "../utils";
+import { ICategory } from "../types/interfaces/ICategory.ts";
+
 
 export class QuestionService {
     baseUrl: string = 'https://opentdb.com/api.php?'
@@ -9,7 +11,8 @@ export class QuestionService {
     constructor() {
     }
 
-    getCategories = async () => {
+    getCategories = async (): Promise<ICategory[]> => {
+        return [];
     }
 
     getQuestions = async (amount: number, category: number, difficulty: string) => {

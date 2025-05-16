@@ -60,7 +60,7 @@ export class HomePage {
         const amountQuestions = parseInt(inputAmountQuestions.value)
 
         if (isNaN(amountQuestions) || amountQuestions <= 0){
-            displayAlert("Voeg minstens 1 vraag toe.")
+            displayAlert("Please enter the amount of questions")
             return false;
         }
 

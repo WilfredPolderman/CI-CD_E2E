@@ -121,5 +121,17 @@ export class QuestionsPage {
             </div>
         `;
         contentElement.innerHTML = fullHtml;
+        this.updateQuestionList();
+    }
+
+    private updateQuestionList() {
+        const questionList = getElementWrapper<HTMLUListElement>("#questions");
+        // Clear the list
+        questionList.innerHTML = "";
+        // Set the title
+        const title = getElementWrapper<HTMLHeadingElement>("#question-counter");
+        title.textContent = `(${quiz.questions.length}/${quiz.quizDuration})`;
+        // Add questions to the list
+ 
     }
 }
