@@ -1,4 +1,4 @@
 export enum QuestionMode {
-    Api = "API",
-    Custom = "Vrije ingave"
+    Api = "API questions",
+    Custom = "Free input"
 }

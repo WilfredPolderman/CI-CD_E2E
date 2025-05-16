@@ -1,6 +1,7 @@
 // language=HTML
 import { questionsPage, quiz } from "../globals.ts";
-import { displayAlert, getElementWrapper } from "../utils";
+import Player from "../models/Player.ts";
+import { disableEl, displayAlert, getElementWrapper } from "../utils";
 
 const html = `
     <div class="row">
@@ -61,9 +62,38 @@ export class PlayersPage {
     }
 
     private validatePlayerName = (): boolean => {
-        return false;
+        const input = getElementWrapper<HTMLInputElement>('#input-player')
+        const addPlayerButton = getElementWrapper<HTMLButtonElement>('#btn-add-player')
+        const name = input.value
+
+        if (name === "") {
+            displayAlert("Please enter a player name")
+            return false 
+        }
+
+        if (quiz.players.length >= quiz.getNumberOfPlayers() - 1) {
+            disableEl(addPlayerButton)
+        }
+
+        if (quiz.players.some(p => p.name.toLowerCase() === name.toLocaleLowerCase())) {
+            displayAlert("Player name must be unique")
+            return false
+        }
+
+        return true
     }
 
     private addPlayer() {
+        if (!this.validatePlayerName()){
+            return
+        }
+
+        const input = getElementWrapper<HTMLInputElement>('#input-player')
+        const name = input.value
+
+        quiz.addPlayer(name)
+        input.value = ""
+
+        this.updatePlayerList()
     }
 }

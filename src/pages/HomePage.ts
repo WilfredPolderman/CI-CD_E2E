@@ -4,6 +4,10 @@ import { QuestionMode } from "../types/enum/QuestionMode.ts";
 import { displayAlert, getElementWrapper, hideEl, showEl } from "../utils";
 
 // language=HTML
+
+//TO-DO:
+//Multiplayer knop werkt niet 
+//free input knop werkt niet
 const html: string = `
     <div class="row">
         <p data-testid="intro">Welcome to the happy coding quiz! This quiz can be played solo or with multiple players. Please start by configuring
@@ -52,9 +56,29 @@ export class HomePage {
     }
 
     private validateFields = (): boolean => {
-        return false;
+        const inputAmountQuestions = getElementWrapper<HTMLInputElement>('#input-question-amount')
+        const amountQuestions = parseInt(inputAmountQuestions.value)
+
+        if (isNaN(amountQuestions) || amountQuestions <= 0){
+            displayAlert("Voeg minstens 1 vraag toe.")
+            return false;
+        }
+
+        const isMultiPlayer = getElementWrapper<HTMLInputElement>('#input-game-mode').checked
+        if (isMultiPlayer) {
+            const inputAmountPlayers = getElementWrapper<HTMLInputElement>('#input-amount-players')
+            const amountPlayers = parseInt(inputAmountPlayers.value)
+
+            if(isNaN(amountPlayers) || amountPlayers < 2) {
+                displayAlert("Voeg meer dan 2 spelers toe om de multiplayer mode te spelen")
+                return false
+            }
+        }
+
+        return true
     }
 
+    
     private saveConfiguration = () => {
         if (!this.validateFields()) {
             return;
@@ -79,9 +103,27 @@ export class HomePage {
         playersPage.init(getElementWrapper<HTMLDivElement>('#content'))
     }
 
+    
     private toggleQuestionModeLabel = () => {
+        const inputQuestionMode = getElementWrapper<HTMLInputElement>('#input-question-mode')
+        const label = getElementWrapper<HTMLSpanElement>('#lbl-question-mode')
+
+        label.textContent = inputQuestionMode.checked ? QuestionMode.Api : QuestionMode.Custom
     }
 
     private toggleGameModeLabel = () => {
+       const inputGameMode = getElementWrapper<HTMLInputElement>('#input-game-mode')
+       const label = getElementWrapper<HTMLSpanElement>('#lbl-game-mode')
+       const rowAmountPlayers = getElementWrapper<HTMLDivElement>('#rowAmountPlayers')
+
+
+        if (inputGameMode.checked){
+            label.textContent = GameMode.Multi
+            showEl(rowAmountPlayers)
+        } 
+        else {
+            label.textContent = GameMode.Single
+            hideEl(rowAmountPlayers)
+        }
     }
 }

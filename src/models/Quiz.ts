@@ -10,8 +10,8 @@ export class Quiz {
     public players: Player[] = [];
     private currentQuestionIndex: number;
     private currentPlayerIndex: number;
-    private gameMode: GameMode;
-    private questionMode: QuestionMode;
+    private gameMode: GameMode = GameMode.Single;
+    private questionMode: QuestionMode = QuestionMode.Custom;
     private numberOfPlayers: number = 1;
     private totalAmountOfQuestionToBeAsked: number = 0;
     private amountOfQuestionsAlreadyAsked: number = 0;
@@ -22,7 +22,7 @@ export class Quiz {
 
     public getQuestionMode(): QuestionMode { return QuestionMode.Custom; }
 
-    public getNumberOfPlayers(): number { return 0; }
+    public getNumberOfPlayers(): number { return this.numberOfPlayers }
 
     public getCurrentPlayerName(): string { return ""; }
 
@@ -30,13 +30,17 @@ export class Quiz {
 
     public updateCurrentPlayerScore(amount: number) { }
 
-    public setQuestionMode(mode: QuestionMode) { }
+    public setQuestionMode(mode: QuestionMode) { 
+        this.questionMode = mode
+    }
 
     private updateTotalAmountOfQuestionToBeAsked() { }
 
     public addQuestion(q: Question) { }
 
-    public addPlayer(name: string) { }
+    public addPlayer(name: string) { 
+        this.players.push(new Player(name))
+    }
 
     private getAmountOfPlayers() { }
 
@@ -52,7 +56,10 @@ export class Quiz {
 
     private endQuiz() { }
 
-    public setGameMode(gameMode: GameMode, amountOfPlayers: number) { }
+    public setGameMode(gameMode: GameMode, amountOfPlayers: number) {
+        this.gameMode = gameMode
+        this.numberOfPlayers = amountOfPlayers
+     }
 
     public sortPlayersByScore() { }
 
