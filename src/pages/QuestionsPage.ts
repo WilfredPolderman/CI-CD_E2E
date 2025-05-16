@@ -122,6 +122,14 @@ export class QuestionsPage {
         `;
         contentElement.innerHTML = fullHtml;
         this.updateQuestionList();
+        
+        if (quiz.getQuestionMode() === QuestionMode.Api) {
+
+            fillCategories()
+            fillDifficulty()
+
+
+        }
     }
 
     private updateQuestionList() {

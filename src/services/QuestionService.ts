@@ -12,10 +12,20 @@ export class QuestionService {
     }
 
     getCategories = async (): Promise<ICategory[]> => {
-        return [];
+
+        const response = await fetch(this.categoryUrl)
+        const data = await response.json()
+        
+        return data.trivia_categories
     }
 
     getQuestions = async (amount: number, category: number, difficulty: string) => {
+
+        const url = `${this.baseUrl}amount=${amount}&category=${category}&difficulty=${difficulty}`
+        const response = await fetch(url)
+        const data = await response.json()
+
+        return data.results
     }
 
     mapQuestionsToQuestionModel = (questions: IApiQuestion[]): Question[] => {

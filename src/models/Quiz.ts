@@ -21,9 +21,9 @@ export class Quiz {
         this.totalAmountOfQuestionToBeAsked = totalQuestions
     }
 
-    public getGameMode() { }
+    public getGameMode(): GameMode { return this.gameMode }
 
-    public getQuestionMode(): QuestionMode { return QuestionMode.Custom; }
+    public getQuestionMode(): QuestionMode { return this.questionMode}
 
     public getNumberOfPlayers(): number { return this.numberOfPlayers }
 
