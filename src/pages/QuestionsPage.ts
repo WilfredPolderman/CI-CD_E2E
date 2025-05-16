@@ -122,12 +122,33 @@ export class QuestionsPage {
         `;
         contentElement.innerHTML = fullHtml;
         this.updateQuestionList();
-        
+
         if (quiz.getQuestionMode() === QuestionMode.Api) {
 
             fillCategories()
             fillDifficulty()
 
+            const categorySelect = getElementWrapper<HTMLSelectElement>("#input-category")
+            const difficultySelect = getElementWrapper<HTMLSelectElement>("#input-difficulty")
+
+            const fetchBtn = getElementWrapper<HTMLButtonElement>("#btn-fetch-questions");
+            fetchBtn.addEventListener("click", async () => {
+                const categoryId = categorySelect.value;
+                const difficulty = difficultySelect.value;
+
+                disableEl(fetchBtn);
+                const questions = await questionService.getQuestions(
+                    quiz.quizDuration,
+                    parseInt(categoryId),
+                    difficulty
+                );
+
+                quiz.questions = questions;
+
+                this.updateQuestionList();
+
+                enableEl(getElementWrapper("#btn-start-quiz"));
+            });
 
         }
     }
@@ -140,6 +161,16 @@ export class QuestionsPage {
         const title = getElementWrapper<HTMLHeadingElement>("#question-counter");
         title.textContent = `(${quiz.questions.length}/${quiz.quizDuration})`;
         // Add questions to the list
- 
+        if (quiz.questions.length > 0) {
+            quiz.questions.forEach(p => {
+                const li = document.createElement("li");
+                li.textContent = p.question;
+                questionList.appendChild(li);
+            });
+        } else {
+            const li = document.createElement("li");
+            li.textContent = "No questions added";
+            questionList.appendChild(li);
+        }
     }
 }
