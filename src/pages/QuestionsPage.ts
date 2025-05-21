@@ -151,6 +151,93 @@ export class QuestionsPage {
             });
 
         }
+
+        if (quiz.getQuestionMode() === QuestionMode.Custom) {
+            const inputQuestion = getElementWrapper<HTMLInputElement>("#input-question");
+            const inputCorrect = getElementWrapper<HTMLInputElement>("#input-correct-answer");
+            const inputIncorrect = getElementWrapper<HTMLInputElement>("#input-incorrect-answer");
+
+            const outputQuestion = document.getElementById("output-question")!;
+            const outputCorrect = document.getElementById("output-correct-answer")!;
+            const outputIncorrect = document.getElementById("output-incorrect-answers")!;
+
+            const btnAddIncorrect = document.querySelector<HTMLButtonElement>("#btn-add-incorrect-answer")!;
+
+            const incorrectAnswers: string[] = []
+
+            inputQuestion.addEventListener("input", () => {
+                outputQuestion.textContent = inputQuestion.value;
+            });
+
+            inputCorrect.addEventListener("input", () => {
+                outputCorrect.innerHTML = `<li>${inputCorrect.value} </li>`;
+            });
+
+            btnAddIncorrect.addEventListener("click", () => {
+                const val = inputIncorrect.value.trim()
+                if (val) {
+                    incorrectAnswers.push(val)
+                    outputIncorrect.insertAdjacentHTML("beforeend", `<li>${val} </li>`);
+                    inputIncorrect.value = "";
+                }
+            });
+
+            const btnSubmit = getElementWrapper<HTMLButtonElement>("#btn-submit-question")
+
+            btnSubmit.addEventListener("click", () => {
+
+                const questionText = inputQuestion.value.trim()
+                const correctAnswer = inputCorrect.value.trim()
+
+                const wordCount = questionText.split(/\s+/).filter(w => w.length > 0).length
+                if (wordCount < 4) {
+                    displayAlert("Question should contain at least 4 words")
+                    return
+                }
+
+                if (correctAnswer.length < 1) {
+                    displayAlert("Question should contain at least 1 correct answer which can not be empty")
+                    return
+                }
+
+                if (incorrectAnswers.length < 2) {
+                    displayAlert("Question should contain at least 2 incorrect answers")
+                    return
+                }
+
+                const question = new Question(questionText)
+
+                question.addAnswer({
+                    text: correctAnswer,
+                    isCorrect: true
+                })
+
+                incorrectAnswers.forEach(val => {
+                    question.addAnswer({
+                        text: val,
+                        isCorrect: false
+                    })
+                })
+
+                quiz.questions.push(question)
+
+                //veld resetten 
+                inputQuestion.value = ""
+                inputCorrect.value = ""
+                inputIncorrect.value = ""
+                outputQuestion.textContent = ""
+                outputCorrect.innerHTML = ""
+                outputIncorrect.innerHTML = ""
+                incorrectAnswers.length = 0
+
+                this.updateQuestionList()
+
+                if (quiz.questions.length === quiz.quizDuration) {
+                    enableEl(getElementWrapper("#btn-start-quiz"))
+                    disableEl(btnSubmit)
+                }
+            })
+        }
     }
 
     private updateQuestionList() {
@@ -164,7 +251,7 @@ export class QuestionsPage {
         if (quiz.questions.length > 0) {
             quiz.questions.forEach(p => {
                 const li = document.createElement("li");
-                li.textContent = p.question;
+                li.textContent = p.toString()
                 questionList.appendChild(li);
             });
         } else {
