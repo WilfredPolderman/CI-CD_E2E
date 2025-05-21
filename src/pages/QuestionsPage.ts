@@ -143,7 +143,8 @@ export class QuestionsPage {
                     difficulty
                 );
 
-                quiz.questions = questions;
+                const mappedQuestions = questionService.mapQuestionsToQuestionModel(questions)
+                quiz.questions = mappedQuestions;
 
                 this.updateQuestionList();
 
@@ -238,6 +239,7 @@ export class QuestionsPage {
                 }
             })
         }
+        getElementWrapper<HTMLButtonElement>("#btn-start-quiz").addEventListener("click", () => quizPage.init(getElementWrapper("#content")));
     }
 
     private updateQuestionList() {

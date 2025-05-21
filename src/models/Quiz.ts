@@ -8,8 +8,8 @@ export class Quiz {
     public questions: Question[] = [];
     public quizDuration: number = 0;
     public players: Player[] = [];
-    private currentQuestionIndex: number = 1;
-    private currentPlayerIndex: number = 1;
+    private currentQuestionIndex: number = 0;
+    private currentPlayerIndex: number = 0;
     private gameMode: GameMode = GameMode.Single;
     private questionMode: QuestionMode = QuestionMode.Custom;
     private numberOfPlayers: number = 1;
@@ -27,9 +27,13 @@ export class Quiz {
 
     public getNumberOfPlayers(): number { return this.numberOfPlayers }
 
-    public getCurrentPlayerName(): string { return ""; }
+    public getCurrentPlayerName(): string { 
+        return this.players[this.currentPlayerIndex].name
+     }
 
-    public getCurrentQuestion() { }
+    public getCurrentQuestion() { 
+        return this.questions[this.currentQuestionIndex]
+    }
 
     public updateCurrentPlayerScore(amount: number) { }
 
@@ -50,11 +54,23 @@ export class Quiz {
 
     private getAmountOfPlayers() { }
 
-    public removePlayer(name: string) { }
+    public removePlayer(name: string) { 
+        const index = this.players.findIndex(player => player.name === name)
+        if (index !== -1) {
+            this.players.splice(index, 1)
+        }
 
-    public startQuiz() { }
+    }
 
-    public testIfAnswerIsCorrect(answer: string) { }
+    public startQuiz() { 
+        this.isRunning = true
+
+
+    }
+
+    public testIfAnswerIsCorrect(answer: string) { 
+
+    }
 
     public nextQuestion() { }
 
