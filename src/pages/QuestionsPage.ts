@@ -242,7 +242,9 @@ export class QuestionsPage {
                 }
             })
         }
-        getElementWrapper<HTMLButtonElement>("#btn-start-quiz").addEventListener("click", () => quizPage.init(getElementWrapper("#content")));
+        getElementWrapper<HTMLButtonElement>("#btn-start-quiz").addEventListener("click", () => {
+        quiz.startQuiz();
+        quizPage.init(getElementWrapper("#content"))});
     }
 
     private updateQuestionList() {

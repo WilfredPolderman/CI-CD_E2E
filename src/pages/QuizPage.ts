@@ -44,7 +44,6 @@ export class QuizPage {
         element.innerHTML = html;
         this.updatePlayerName();
         this.updateCurrentQuestion();
-        quiz.startQuiz();
         getElementWrapper<HTMLButtonElement>('#btn-submit-answer').addEventListener('click', () => this.submitAnswer());
     }
 
@@ -77,7 +76,6 @@ export class QuizPage {
         this.updateCurrentQuestion()
         this.updatePlayerName()
 
-        
     }
 
     private updateCurrentQuestion() {

@@ -50,24 +50,25 @@ export class Quiz {
 
     public addQuestion(q: Question) {
         this.questions.push(q)
+        this.updateTotalAmountOfQuestionToBeAsked()
     }
 
     public addPlayer(name: string) {
         this.players.push(new Player(name))
     }
 
-    private getAmountOfPlayers() { }
+    private getAmountOfPlayers() {
+        return this.players.length;
+     }
 
     public removePlayer(name: string) {
         const index = this.players.findIndex(player => player.name === name)
         if (index !== -1) {
             this.players.splice(index, 1)
         }
-
     }
 
     public startQuiz() {
-        this.updateTotalAmountOfQuestionToBeAsked()
         this.isRunning = true
         this.currentQuestionIndex = 0
         this.currentPlayerIndex = 0
@@ -88,20 +89,23 @@ export class Quiz {
     public nextQuestion() {
         this.amountOfQuestionsAlreadyAsked++
 
+        if(this.currentQuestionIndex < this.questions.length - 1)
+        {
+            this.currentQuestionIndex++;
+        } else if(this.currentPlayerIndex < this.getAmountOfPlayers() - 1) {
+            this.currentPlayerIndex++;
+            this.currentQuestionIndex = 0;
+        }
+
         if (this.amountOfQuestionsAlreadyAsked >= this.totalAmountOfQuestionToBeAsked) {
             this.endQuiz()
             return
         }
-
-        this.currentQuestionIndex++;
-
-        if (this.currentQuestionIndex >= this.questions.length) {
-            this.currentQuestionIndex = 0;
-            this.currentPlayerIndex = (this.currentPlayerIndex + 1) % this.players.length;
-        }
     }
 
-    private shuffleAnswersInQuestions() { }
+    private shuffleAnswersInQuestions() {
+        
+     }
 
     private endQuiz() {
         this.isRunning = false;
