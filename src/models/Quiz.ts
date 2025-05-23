@@ -16,45 +16,47 @@ export class Quiz {
     private totalAmountOfQuestionToBeAsked: number = 0;
     private amountOfQuestionsAlreadyAsked: number = 0;
 
-    public constructor(duration: number, totalQuestions: number) { 
+    public constructor(duration: number, totalQuestions: number) {
         this.quizDuration = duration
         this.totalAmountOfQuestionToBeAsked = totalQuestions
     }
 
     public getGameMode(): GameMode { return this.gameMode }
 
-    public getQuestionMode(): QuestionMode { return this.questionMode}
+    public getQuestionMode(): QuestionMode { return this.questionMode }
 
     public getNumberOfPlayers(): number { return this.numberOfPlayers }
 
-    public getCurrentPlayerName(): string { 
+    public getCurrentPlayerName(): string {
         return this.players[this.currentPlayerIndex].name
-     }
+    }
 
-    public getCurrentQuestion() { 
+    public getCurrentQuestion() {
         return this.questions[this.currentQuestionIndex]
     }
 
-    public updateCurrentPlayerScore(amount: number) { }
+    public updateCurrentPlayerScore(amount: number) {
+        return this.players[this.currentPlayerIndex].score = amount
+    }
 
-    public setQuestionMode(mode: QuestionMode) { 
+    public setQuestionMode(mode: QuestionMode) {
         this.questionMode = mode
     }
 
-    private updateTotalAmountOfQuestionToBeAsked() { 
+    private updateTotalAmountOfQuestionToBeAsked() {
     }
 
-    public addQuestion(q: Question) { 
+    public addQuestion(q: Question) {
         this.questions.push(q)
     }
 
-    public addPlayer(name: string) { 
+    public addPlayer(name: string) {
         this.players.push(new Player(name))
     }
 
     private getAmountOfPlayers() { }
 
-    public removePlayer(name: string) { 
+    public removePlayer(name: string) {
         const index = this.players.findIndex(player => player.name === name)
         if (index !== -1) {
             this.players.splice(index, 1)
@@ -62,17 +64,32 @@ export class Quiz {
 
     }
 
-    public startQuiz() { 
+    public startQuiz() {
         this.isRunning = true
-
-
     }
 
-    public testIfAnswerIsCorrect(answer: string) { 
+    public testIfAnswerIsCorrect(answer: string) {
 
+        const currentQuestion = this.getCurrentQuestion()
+
+        if (currentQuestion.answers.find(a => a.text === answer && a.isCorrect)) {
+            return true
+        } else {
+            return false
+        }
     }
 
-    public nextQuestion() { }
+    public nextQuestion() {
+
+        if (this.currentQuestionIndex < this.questions.length - 1) {
+            this.currentQuestionIndex += 1
+        }
+
+        if (this.players.length > 1) {
+            this.currentPlayerIndex = (this.currentPlayerIndex + 1) % this.players.length
+
+        }
+    }
 
     private shuffleAnswersInQuestions() { }
 
@@ -81,7 +98,7 @@ export class Quiz {
     public setGameMode(gameMode: GameMode, amountOfPlayers: number) {
         this.gameMode = gameMode
         this.numberOfPlayers = amountOfPlayers
-     }
+    }
 
     public sortPlayersByScore() { }
 
