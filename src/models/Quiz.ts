@@ -36,7 +36,7 @@ export class Quiz {
     }
 
     public updateCurrentPlayerScore(amount: number) {
-        console.log(this.players[this.currentPlayerIndex].score +1)
+        console.log(this.players[this.currentPlayerIndex].score + 1)
         return this.players[this.currentPlayerIndex].updateScore(amount)
     }
 
@@ -86,11 +86,13 @@ export class Quiz {
     }
 
     public nextQuestion() {
-        if(this.amountOfQuestionsAlreadyAsked === this.totalAmountOfQuestionToBeAsked) {
+        this.amountOfQuestionsAlreadyAsked++
+
+        if (this.amountOfQuestionsAlreadyAsked >= this.totalAmountOfQuestionToBeAsked) {
             this.endQuiz()
+            return
         }
 
-        this.amountOfQuestionsAlreadyAsked++
         this.currentQuestionIndex++;
 
         if (this.currentQuestionIndex >= this.questions.length) {
@@ -110,7 +112,7 @@ export class Quiz {
         this.numberOfPlayers = amountOfPlayers
     }
 
-    public sortPlayersByScore() { 
+    public sortPlayersByScore() {
 
         if (!this.players || this.players.length === 0) {
             return []
@@ -119,7 +121,7 @@ export class Quiz {
         return this.players.sort((a, b) => b.score - a.score)
     }
 
-    public resetGame() { 
+    public resetGame() {
         this.isRunning = false
         this.currentQuestionIndex = 0
         this.currentPlayerIndex = 0

@@ -30,8 +30,20 @@ export class ScoreboardPage {
     }
 
     private restartGame() {
+        quiz.resetGame()
+        homePage.init(document.getElementById("content")!)
     }
 
     private showScoreboard() {
+        const scoreboardElement = getElementWrapper<HTMLOListElement>("#scoreboard")
+        scoreboardElement.innerHTML = ''
+
+        const sortedPlayers = quiz.sortPlayersByScore()
+
+        sortedPlayers.forEach(player => {
+            const li = document.createElement("li")
+            li.textContent = `${player.name}: ${player.score}`
+            scoreboardElement.appendChild(li)
+        })
     }
 }

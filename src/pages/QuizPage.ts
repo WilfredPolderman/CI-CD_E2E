@@ -2,6 +2,7 @@
 import { displayAlert, getElementWrapper } from "../utils";
 import { quiz, scoreboardPage } from "../globals.ts";
 import { GameMode } from "../types/enum/GameMode.ts";
+import { ScoreboardPage } from "./ScoreboardPage.ts";
 
 const html: string = `
     <div class="row">
@@ -43,6 +44,7 @@ export class QuizPage {
         element.innerHTML = html;
         this.updatePlayerName();
         this.updateCurrentQuestion();
+        quiz.startQuiz();
         getElementWrapper<HTMLButtonElement>('#btn-submit-answer').addEventListener('click', () => this.submitAnswer());
     }
 
@@ -65,6 +67,13 @@ export class QuizPage {
         }
 
         quiz.nextQuestion()
+
+        if(!quiz.isRunning){
+            const scoreboardPage = new ScoreboardPage()
+            scoreboardPage.init(getElementWrapper("#content"))
+            return
+        }
+
         this.updateCurrentQuestion()
         this.updatePlayerName()
 
