@@ -176,11 +176,14 @@ export class QuestionsPage {
 
             btnAddIncorrect.addEventListener("click", () => {
                 const val = inputIncorrect.value.trim()
-                if (val) {
-                    incorrectAnswers.push(val)
-                    outputIncorrect.insertAdjacentHTML("beforeend", `<li>${val} </li>`);
-                    inputIncorrect.value = "";
+                if (!val) {
+                    displayAlert("Incorrect answer can not be empty")
+                    return
                 }
+
+                incorrectAnswers.push(val)
+                outputIncorrect.insertAdjacentHTML("beforeend", `<li>${val} </li>`);
+                inputIncorrect.value = "";
             });
 
             const btnSubmit = getElementWrapper<HTMLButtonElement>("#btn-submit-question")
@@ -258,7 +261,7 @@ export class QuestionsPage {
             });
         } else {
             const li = document.createElement("li");
-            li.textContent = "No questions added";
+            li.textContent = "No questions to display";
             questionList.appendChild(li);
         }
     }

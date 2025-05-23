@@ -16,9 +16,9 @@ export class Quiz {
     private totalAmountOfQuestionToBeAsked: number = 0;
     private amountOfQuestionsAlreadyAsked: number = 0;
 
-    public constructor(duration: number, totalQuestions: number) {
+    public constructor(duration: number) {
         this.quizDuration = duration
-        this.totalAmountOfQuestionToBeAsked = totalQuestions
+        this.totalAmountOfQuestionToBeAsked = 0
     }
 
     public getGameMode(): GameMode { return this.gameMode }
@@ -36,7 +36,8 @@ export class Quiz {
     }
 
     public updateCurrentPlayerScore(amount: number) {
-        return this.players[this.currentPlayerIndex].score = amount
+        console.log(this.players[this.currentPlayerIndex].score +1)
+        return this.players[this.currentPlayerIndex].updateScore(amount)
     }
 
     public setQuestionMode(mode: QuestionMode) {
@@ -44,6 +45,7 @@ export class Quiz {
     }
 
     private updateTotalAmountOfQuestionToBeAsked() {
+        this.totalAmountOfQuestionToBeAsked = this.numberOfPlayers * this.questions.length
     }
 
     public addQuestion(q: Question) {
@@ -65,7 +67,11 @@ export class Quiz {
     }
 
     public startQuiz() {
+        this.updateTotalAmountOfQuestionToBeAsked()
         this.isRunning = true
+        this.currentQuestionIndex = 0
+        this.currentPlayerIndex = 0
+        this.amountOfQuestionsAlreadyAsked = 0
     }
 
     public testIfAnswerIsCorrect(answer: string) {
@@ -80,27 +86,50 @@ export class Quiz {
     }
 
     public nextQuestion() {
-
-        if (this.currentQuestionIndex < this.questions.length - 1) {
-            this.currentQuestionIndex += 1
+        if(this.amountOfQuestionsAlreadyAsked === this.totalAmountOfQuestionToBeAsked) {
+            this.endQuiz()
         }
 
-        if (this.players.length > 1) {
-            this.currentPlayerIndex = (this.currentPlayerIndex + 1) % this.players.length
+        this.amountOfQuestionsAlreadyAsked++
+        this.currentQuestionIndex++;
 
+        if (this.currentQuestionIndex >= this.questions.length) {
+            this.currentQuestionIndex = 0;
+            this.currentPlayerIndex = (this.currentPlayerIndex + 1) % this.players.length;
         }
     }
 
     private shuffleAnswersInQuestions() { }
 
-    private endQuiz() { }
+    private endQuiz() {
+        this.isRunning = false;
+    }
 
     public setGameMode(gameMode: GameMode, amountOfPlayers: number) {
         this.gameMode = gameMode
         this.numberOfPlayers = amountOfPlayers
     }
 
-    public sortPlayersByScore() { }
+    public sortPlayersByScore() { 
 
-    public resetGame() { }
+        if (!this.players || this.players.length === 0) {
+            return []
+        }
+
+        return this.players.sort((a, b) => b.score - a.score)
+    }
+
+    public resetGame() { 
+        this.isRunning = false
+        this.currentQuestionIndex = 0
+        this.currentPlayerIndex = 0
+        this.amountOfQuestionsAlreadyAsked = 0
+        this.totalAmountOfQuestionToBeAsked = 0
+        this.questions = []
+        this.players = []
+        this.gameMode = GameMode.Single
+        this.questionMode = QuestionMode.Custom
+        this.numberOfPlayers = 1
+        this.quizDuration = 0
+    }
 }

@@ -1,6 +1,7 @@
 // language=HTML
-import { getElementWrapper } from "../utils";
+import { displayAlert, getElementWrapper } from "../utils";
 import { quiz, scoreboardPage } from "../globals.ts";
+import { GameMode } from "../types/enum/GameMode.ts";
 
 const html: string = `
     <div class="row">
@@ -46,9 +47,28 @@ export class QuizPage {
     }
 
     private updatePlayerName() {
+        getElementWrapper<HTMLSpanElement>("#current-player-name").innerText = quiz.getCurrentPlayerName()
     }
 
     private submitAnswer() {
+        const selectedAnswerInput = document.querySelector<HTMLInputElement>('input[name="answer"]:checked')
+
+        if (!selectedAnswerInput) {
+            return
+        }
+
+        const selectedAnswer = selectedAnswerInput.value
+        const isCorrect = quiz.testIfAnswerIsCorrect(selectedAnswer)
+
+        if (isCorrect) {
+            quiz.updateCurrentPlayerScore(1)
+        }
+
+        quiz.nextQuestion()
+        this.updateCurrentQuestion()
+        this.updatePlayerName()
+
+        
     }
 
     private updateCurrentQuestion() {

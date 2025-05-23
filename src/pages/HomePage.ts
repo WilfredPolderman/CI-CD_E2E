@@ -59,26 +59,32 @@ export class HomePage {
         const inputAmountQuestions = getElementWrapper<HTMLInputElement>('#input-question-amount')
         const amountQuestions = parseInt(inputAmountQuestions.value)
 
-        if (isNaN(amountQuestions) || amountQuestions <= 0){
-            displayAlert("Please enter the amount of questions")
-            return false;
-        }
+
 
         const isMultiPlayer = getElementWrapper<HTMLInputElement>('#input-game-mode').checked
         if (isMultiPlayer) {
             const inputAmountPlayers = getElementWrapper<HTMLInputElement>('#input-amount-players')
             const amountPlayers = parseInt(inputAmountPlayers.value)
 
-            if(isNaN(amountPlayers) || amountPlayers < 2) {
-                displayAlert("Voeg meer dan 2 spelers toe om de multiplayer mode te spelen")
+            if (isNaN(amountPlayers) || amountPlayers <= 0) {
+                displayAlert("Please enter the amount of players")
+                return false;
+            }
+
+            if (isNaN(amountPlayers) || amountPlayers < 2) {
+                displayAlert("Please enter more than 2 players")
                 return false
             }
         }
 
+        if (isNaN(amountQuestions) || amountQuestions <= 0) {
+            displayAlert("Please enter the amount of questions")
+            return false;
+        }
         return true
     }
 
-    
+
     private saveConfiguration = () => {
         if (!this.validateFields()) {
             return;
@@ -103,7 +109,7 @@ export class HomePage {
         playersPage.init(getElementWrapper<HTMLDivElement>('#content'))
     }
 
-    
+
     private toggleQuestionModeLabel = () => {
         const inputQuestionMode = getElementWrapper<HTMLInputElement>('#input-question-mode')
         const label = getElementWrapper<HTMLSpanElement>('#lbl-question-mode')
@@ -112,15 +118,15 @@ export class HomePage {
     }
 
     private toggleGameModeLabel = () => {
-       const inputGameMode = getElementWrapper<HTMLInputElement>('#input-game-mode')
-       const label = getElementWrapper<HTMLSpanElement>('#lbl-game-mode')
-       const rowAmountPlayers = getElementWrapper<HTMLDivElement>('#rowAmountPlayers')
+        const inputGameMode = getElementWrapper<HTMLInputElement>('#input-game-mode')
+        const label = getElementWrapper<HTMLSpanElement>('#lbl-game-mode')
+        const rowAmountPlayers = getElementWrapper<HTMLDivElement>('#rowAmountPlayers')
 
 
-        if (inputGameMode.checked){
+        if (inputGameMode.checked) {
             label.textContent = GameMode.Multi
             showEl(rowAmountPlayers)
-        } 
+        }
         else {
             label.textContent = GameMode.Single
             hideEl(rowAmountPlayers)
