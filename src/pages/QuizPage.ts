@@ -67,13 +67,13 @@ export class QuizPage {
 
         quiz.nextQuestion()
 
+        this.updateCurrentQuestion()
+
         if(!quiz.isRunning){
             const scoreboardPage = new ScoreboardPage()
             scoreboardPage.init(getElementWrapper("#content"))
             return
         }
-
-        this.updateCurrentQuestion()
         this.updatePlayerName()
 
     }

@@ -45,7 +45,7 @@ export class Quiz {
     }
 
     private updateTotalAmountOfQuestionToBeAsked() {
-        this.totalAmountOfQuestionToBeAsked = this.numberOfPlayers * this.questions.length
+        this.totalAmountOfQuestionToBeAsked = this.getAmountOfPlayers() * this.questions.length
     }
 
     public addQuestion(q: Question) {
@@ -73,6 +73,7 @@ export class Quiz {
         this.currentQuestionIndex = 0
         this.currentPlayerIndex = 0
         this.amountOfQuestionsAlreadyAsked = 0
+        this.updateTotalAmountOfQuestionToBeAsked();
     }
 
     public testIfAnswerIsCorrect(answer: string) {
@@ -87,6 +88,12 @@ export class Quiz {
     }
 
     public nextQuestion() {
+
+        if (this.amountOfQuestionsAlreadyAsked >= this.totalAmountOfQuestionToBeAsked -1) {
+            this.endQuiz()
+            return
+        }
+
         this.amountOfQuestionsAlreadyAsked++
 
         if(this.currentQuestionIndex < this.questions.length - 1)
@@ -96,15 +103,10 @@ export class Quiz {
             this.currentPlayerIndex++;
             this.currentQuestionIndex = 0;
         }
-
-        if (this.amountOfQuestionsAlreadyAsked >= this.totalAmountOfQuestionToBeAsked) {
-            this.endQuiz()
-            return
-        }
     }
 
     private shuffleAnswersInQuestions() {
-        
+
      }
 
     private endQuiz() {
